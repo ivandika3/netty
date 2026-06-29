@@ -1,0 +1,16 @@
+[
+  {
+    "condition": {
+      "typeReachable": "io.netty.channel.rdma.Native"
+    },
+    "name":"io.netty.channel.rdma.RdmaServerSocketChannel",
+    "allDeclaredConstructors": true
+  },
+  {
+    "condition": {
+      "typeReachable": "io.netty.channel.rdma.Native"
+    },
+    "name":"io.netty.channel.rdma.RdmaSocketChannel",
+    "allDeclaredConstructors": true
+  }
+]
