@@ -226,12 +226,12 @@ JNIEXPORT jint JNICALL Java_io_netty_channel_rdma_NativeStaticallyReferencedJniM
 
 JNIEXPORT jint JNICALL Java_io_netty_channel_rdma_NativeStaticallyReferencedJniMethods_ibvWcRnrRetryErr
   (JNIEnv* env, jclass clazz) {
-    return (jint) IBV_WC_RNR_RETRY_ERR;
+    return (jint) IBV_WC_RNR_RETRY_EXC_ERR;
 }
 
 JNIEXPORT jint JNICALL Java_io_netty_channel_rdma_NativeStaticallyReferencedJniMethods_ibvWcRetryErr
   (JNIEnv* env, jclass clazz) {
-    return (jint) IBV_WC_RETRY_ERR;
+    return (jint) IBV_WC_RETRY_EXC_ERR;
 }
 
 JNIEXPORT jint JNICALL Java_io_netty_channel_rdma_NativeStaticallyReferencedJniMethods_ibvWcLocAccessErr
@@ -401,7 +401,7 @@ JNIEXPORT jint JNICALL Java_io_netty_channel_rdma_NativeStaticallyReferencedJniM
 
 JNIEXPORT jint JNICALL Java_io_netty_channel_rdma_NativeStaticallyReferencedJniMethods_ibvQpAttrMaxRdAtomic
   (JNIEnv* env, jclass clazz) {
-    return (jint) IBV_QP_MAX_RD_ATOMIC;
+    return (jint) IBV_QP_MAX_QP_RD_ATOMIC;
 }
 
 JNIEXPORT jint JNICALL Java_io_netty_channel_rdma_NativeStaticallyReferencedJniMethods_ibvQpAttrTimeout
@@ -987,7 +987,6 @@ JNIEXPORT jint JNICALL Java_io_netty_channel_rdma_Native_rdmaConnect
     struct rdma_conn_param param;
     memset(&param, 0, sizeof(param));
     param.qp_num = qpNum;
-    param.qkey = qkey;
     return (jint) rdma_connect(id, &param);
 }
 
@@ -1000,7 +999,6 @@ JNIEXPORT jint JNICALL Java_io_netty_channel_rdma_Native_rdmaAccept
     struct rdma_conn_param param;
     memset(&param, 0, sizeof(param));
     param.qp_num = qpNum;
-    param.qkey = qkey;
     return (jint) rdma_accept(id, &param);
 }
 
@@ -1094,7 +1092,10 @@ JNIEXPORT jint JNICALL Java_io_netty_channel_rdma_Native_registerUnix
 
 // ---- Library initialization and registration ----
 
-static jint netty_rdma_JNI_OnLoad(JNIEnv* env) {
+static jint netty_rdma_JNI_OnLoad(JNIEnv* env, const char* packagePrefix) {
+    if (packagePrefix != NULL) {
+        staticPackagePrefix = strdup(packagePrefix);
+    }
     // Register the statically referenced methods.
     JNINativeMethod staticallyMethods[] = {
         { "sizeofIbvWc", "()I", (void*) Java_io_netty_channel_rdma_NativeStaticallyReferencedJniMethods_sizeofIbvWc },
@@ -1180,30 +1181,39 @@ static jint netty_rdma_JNI_OnLoad(JNIEnv* env) {
         { "sizeofSockaddrStorage", "()I", (void*) Java_io_netty_channel_rdma_NativeStaticallyReferencedJniMethods_sizeofSockaddrStorage },
     };
     size_t numStatically = sizeof(staticallyMethods) / sizeof(staticallyMethods[0]);
-    if (netty_jni_util_register_natives(env, STATICALLY_CLASSNAME,
+    if (netty_jni_util_register_natives(env, packagePrefix, STATICALLY_CLASSNAME,
                                         staticallyMethods, numStatically) != 0) {
         return JNI_ERR;
     }
-    return JNI_VERSION_1_6;
+    return NETTY_JNI_UTIL_JNI_VERSION;
 }
 
-JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM* vm, void* reserved) {
-    JNIEnv* env;
-    if ((*vm)->GetEnv(vm, (void**) &env, JNI_VERSION_1_6) != JNI_OK) {
-        return JNI_ERR;
+static void netty_rdma_JNI_OnUnload(JNIEnv* env) {
+    netty_jni_util_unregister_natives(env, staticPackagePrefix, STATICALLY_CLASSNAME);
+    netty_jni_util_unregister_natives(env, staticPackagePrefix, NATIVE_CLASSNAME);
+
+    if (staticPackagePrefix != NULL) {
+        free((void*) staticPackagePrefix);
+        staticPackagePrefix = NULL;
     }
-    jint ret = netty_rdma_JNI_OnLoad(env);
-    if (ret == JNI_ERR) {
-        return JNI_ERR;
-    }
-    return JNI_VERSION_1_6;
 }
 
-JNIEXPORT void JNICALL JNI_OnUnload(JavaVM* vm, void* reserved) {
-    JNIEnv* env;
-    if ((*vm)->GetEnv(vm, (void**) &env, JNI_VERSION_1_6) != JNI_OK) {
-        return;
-    }
-    netty_jni_util_unregister_natives(env, STATICALLY_CLASSNAME);
-    netty_jni_util_unregister_natives(env, NATIVE_CLASSNAME);
+// Invoked by the JVM when statically linked
+JNIEXPORT jint JNI_OnLoad_netty_transport_native_rdma(JavaVM* vm, void* reserved) {
+    return netty_jni_util_JNI_OnLoad(vm, reserved, LIBRARYNAME, netty_rdma_JNI_OnLoad);
 }
+
+// Invoked by the JVM when statically linked
+JNIEXPORT void JNI_OnUnload_netty_transport_native_rdma(JavaVM* vm, void* reserved) {
+    netty_jni_util_JNI_OnUnload(vm, reserved, netty_rdma_JNI_OnUnload);
+}
+
+#ifndef NETTY_RDMA_BUILD_STATIC
+JNIEXPORT jint JNI_OnLoad(JavaVM* vm, void* reserved) {
+    return netty_jni_util_JNI_OnLoad(vm, reserved, LIBRARYNAME, netty_rdma_JNI_OnLoad);
+}
+
+JNIEXPORT void JNI_OnUnload(JavaVM* vm, void* reserved) {
+    netty_jni_util_JNI_OnUnload(vm, reserved, netty_rdma_JNI_OnUnload);
+}
+#endif /* NETTY_RDMA_BUILD_STATIC */
