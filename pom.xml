@@ -814,6 +814,8 @@
     <module>transport-native-epoll</module>
     <module>transport-classes-io_uring</module>
     <module>transport-native-io_uring</module>
+    <module>transport-classes-rdma</module>
+    <module>transport-native-rdma</module>
     <module>transport-classes-kqueue</module>
     <module>transport-native-kqueue</module>
     <module>transport-rxtx</module>

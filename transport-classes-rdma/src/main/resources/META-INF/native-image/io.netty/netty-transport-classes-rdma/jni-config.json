@@ -1,0 +1,166 @@
+[
+  {
+    "condition": {
+      "typeReachable": "io.netty.channel.rdma.Native"
+    },
+    "name": "io.netty.channel.ChannelException"
+  },
+  {
+    "condition": {
+      "typeReachable": "io.netty.channel.rdma.Native"
+    },
+    "name": "java.nio.channels.ClosedChannelException",
+    "methods":[{"name":"<init>","parameterTypes":[] }]
+  },
+  {
+    "condition": {
+      "typeReachable": "io.netty.channel.rdma.Native"
+    },
+    "name": "[J"
+  },
+  {
+    "condition": {
+      "typeReachable": "io.netty.channel.rdma.Native"
+    },
+    "name": "io.netty.channel.unix.LimitsStaticallyReferencedJniMethods"
+  },
+  {
+    "condition": {
+      "typeReachable": "io.netty.channel.rdma.Native"
+    },
+    "name": "io.netty.channel.unix.ErrorsStaticallyReferencedJniMethods"
+  },
+  {
+    "condition": {
+      "typeReachable": "io.netty.channel.rdma.Native"
+    },
+    "name": "java.io.FileDescriptor",
+    "fields": [
+      {
+        "name": "fd"
+      }
+    ]
+  },
+  {
+    "condition": {
+      "typeReachable": "io.netty.channel.rdma.Native"
+    },
+    "name": "io.netty.channel.unix.FileDescriptor",
+    "fields": [
+      {
+        "name": "state"
+      }
+    ]
+  },
+  {
+    "condition": {
+      "typeReachable": "io.netty.channel.rdma.Native"
+    },
+    "name": "io.netty.channel.unix.Buffer"
+  },
+  {
+    "condition": {
+      "typeReachable": "io.netty.channel.rdma.Native"
+    },
+    "name": "io.netty.channel.unix.PeerCredentials",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "int",
+          "int",
+          "int[]"
+        ]
+      }
+    ]
+  },
+  {
+    "condition": {
+      "typeReachable": "io.netty.channel.rdma.Native"
+    },
+    "name": "io.netty.channel.rdma.Native"
+  },
+  {
+    "condition": {
+      "typeReachable": "io.netty.channel.rdma.Native"
+    },
+    "name": "io.netty.channel.rdma.NativeStaticallyReferencedJniMethods"
+  },
+  {
+    "condition": {
+      "typeReachable": "io.netty.channel.rdma.Native"
+    },
+    "name": "java.lang.OutOfMemoryError"
+  },
+  {
+    "condition": {
+      "typeReachable": "io.netty.channel.rdma.Native"
+    },
+    "name": "java.lang.RuntimeException"
+  },
+  {
+    "condition": {
+      "typeReachable": "io.netty.channel.rdma.Native"
+    },
+    "name": "java.net.InetSocketAddress",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "java.lang.String",
+          "int"
+        ]
+      }
+    ]
+  },
+  {
+    "condition": {
+      "typeReachable": "io.netty.channel.rdma.Native"
+    },
+    "name": "java.io.IOException"
+  },
+  {
+    "condition": {
+      "typeReachable": "io.netty.channel.rdma.Native"
+    },
+    "name": "java.lang.Boolean",
+    "methods": [
+      {
+        "name": "getBoolean",
+        "parameterTypes": [
+          "java.lang.String"
+        ]
+      }
+    ]
+  },
+  {
+    "condition": {
+      "typeReachable": "io.netty.channel.rdma.Native"
+    },
+    "name": "java.nio.DirectByteBuffer"
+  },
+  {
+    "condition": {
+      "typeReachable": "io.netty.channel.rdma.Native"
+    },
+    "name": "java.nio.Buffer",
+    "fields": [
+      {
+        "name": "limit"
+      },
+      {
+        "name": "position"
+      }
+    ],
+    "methods": [
+      {
+        "name": "limit",
+        "parameterTypes": []
+      },
+      {
+        "name": "position",
+        "parameterTypes": []
+      }
+    ]
+  }
+]
